@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 30th Birthday Gigi ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+background:#fff6f8;
+font-family:'Poppins',sans-serif;
+color:#6b4b52;
+overflow-x:hidden;
+}
+
+/* FLOATING HEARTS */
+
+.hearts span{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:float 10s linear infinite;
+opacity:0.5;
+pointer-events:none;
+}
+
+.hearts span:nth-child(1){left:10%; animation-delay:0s;}
+.hearts span:nth-child(2){left:30%; animation-delay:2s;}
+.hearts span:nth-child(3){left:50%; animation-delay:4s;}
+.hearts span:nth-child(4){left:70%; animation-delay:1s;}
+.hearts span:nth-child(5){left:90%; animation-delay:3s;}
+
+@keyframes float{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+50%{
+opacity:0.6;
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+background:
+linear-gradient(rgba(255,255,255,0.4),rgba(255,255,255,0.6)),
+url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1974&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+}
+
+.hero h1{
+font-size:6rem;
+font-family:'Cormorant Garamond',serif;
+letter-spacing:4px;
+}
+
+.hero p{
+font-size:1.3rem;
+margin-top:15px;
+max-width:700px;
+line-height:1.8;
+}
+
+.btn{
+margin-top:35px;
+padding:15px 35px;
+border:none;
+border-radius:50px;
+background:#e8b7c0;
+color:white;
+font-size:1rem;
+cursor:pointer;
+transition:0.3s;
+text-decoration:none;
+}
+
+.btn:hover{
+background:#d996a4;
+transform:scale(1.05);
+}
+
+/* MUSIC */
+
+.music{
+position:fixed;
+bottom:20px;
+right:20px;
+background:white;
+padding:10px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+z-index:100;
+}
+
+/* SECTIONS */
+
+section{
+padding:100px 10%;
+text-align:center;
+}
+
+.section-title{
+font-size:4rem;
+margin-bottom:40px;
+font-family:'Cormorant Garamond',serif;
+}
+
+/* LETTER */
+
+.letter{
+background:white;
+padding:50px;
+border-radius:30px;
+max-width:850px;
+margin:auto;
+line-height:2;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+font-size:1.1rem;
+}
+
+/* GALLERY */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+margin-top:50px;
+}
+
+.gallery img{
+width:100%;
+height:350px;
+object-fit:cover;
+border-radius:25px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+transition:0.4s;
+}
+
+.gallery img:hover{
+transform:translateY(-10px) rotate(1deg);
+}
+
+/* REASONS */
+
+.reasons{
+background:#fff0f4;
+}
+
+.reason-box{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-top:50px;
+}
+
+.reason{
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+line-height:1.8;
+transition:0.4s;
+}
+
+.reason:hover{
+transform:translateY(-8px);
+}
+
+/* SECRET MESSAGES */
+
+.secret-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-top:50px;
+}
+
+.secret-card{
+background:white;
+padding:40px 20px;
+border-radius:25px;
+cursor:pointer;
+font-size:1.2rem;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+transition:0.4s;
+position:relative;
+overflow:hidden;
+min-height:180px;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.secret-card:hover{
+transform:translateY(-8px);
+}
+
+.hidden-message{
+opacity:0;
+position:absolute;
+padding:20px;
+transition:0.5s;
+font-size:1rem;
+line-height:1.8;
+}
+
+.secret-card.active .hidden-message{
+opacity:1;
+}
+
+.secret-card.active{
+background:#ffe6ee;
+color:transparent;
+}
+
+.secret-card.active .hidden-message{
+color:#6b4b52;
+}
+
+/* FINAL */
+
+.final{
+background:
+linear-gradient(rgba(255,246,248,0.85),rgba(255,246,248,0.85)),
+url('https://images.unsplash.com/photo-1513278974582-3e1b4a4fa21d?q=80&w=1974&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+}
+
+.final h2{
+font-size:5rem;
+font-family:'Cormorant Garamond',serif;
+}
+
+footer{
+padding:30px;
+text-align:center;
+opacity:0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING HEARTS -->
+
+<div class="hearts">
+<span>♡</span>
+<span>♡</span>
+<span>♡</span>
+<span>♡</span>
+<span>♡</span>
+</div>
+
+<!-- MUSIC -->
+
+<div class="music">
+<audio controls autoplay loop>
+<source src="A Diva Birthday.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>GIGI ✨</h1>
+
+<p>
+Happy 30th Birthday to the prettiest soul,
+the softest heart,
+and my favorite person in every universe ♡
+</p>
+
+<a href="#letter" class="btn">Open Your Gift 🎀</a>
+
+</section>
+
+<!-- LETTER -->
+
+<section id="letter">
+
+<h2 class="section-title">A Letter To You 💌</h2>
+
+<div class="letter">
+
+Gigi,<br><br>
+
+30 looks beautiful on you.  
+Not because of numbers,
+but because of the softness you carry,
+the laughter you leave in every room,
+and the way memories become warmer when you are inside them.
+
+Thank you for every conversation,
+every chaotic moment,
+every little memory stitched together with love.
+
+I hope this year brings you:
+peace,
+safe hearts,
+deep love,
+and dreams that finally choose you back.
+
+Happy Birthday angel ♡
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section>
+
+<h2 class="section-title">️MY DIVA 👑 </h2>
+
+<div class="gallery">
+
+<img src="photo1.jpg">
+
+
+</div>
+
+</section>
+
+<!-- REASONS -->
+
+<section class="reasons">
+
+<h2 class="section-title">30 Reasons We Love Gigi 🎀</h2>
+
+<div class="reason-box">
+
+<div class="reason">she is my spirtual friend ✨</div>
+<div class="reason">She makes memories feel cinematic 🎬</div>
+<div class="reason">Beautiful inside and outside ♡</div>
+<div class="reason">Always there when needed 🌷</div>
+<div class="reason">Main character energy forever 👑</div>
+<div class="reason">Kind heart, soft soul ☁️</div>
+
+<div class="reason">Because of the houda cutie🌷</div>
+<div class="reason">Because our drives healed me 💌</div>
+<div class="reason">Because she is my best photografer</div>
+<div class="reason">Because she blieves in manifestation and energy ✨</div>
+<div class="reason">Because we have the same vibe and the taste in music ☁️</div>
+<div class="reason">Because we survived university together ♡</div>
+<div class="reason">Because i had my first sleepover with her 🎀</div>
+<div class="reason">Because our friendship feels written by fate 🌙</div>
+<div class="reason">Because we shared many occasions together 🕊️</div>
+<div class="reason">Because i feel completely welcomed at her home 💗</div>
+
+<div class="reason">She gives the best advice 💌</div>
+<div class="reason">Her energy feels like home 🕯️</div>
+<div class="reason">Pretty without even trying 🎀</div>
+<div class="reason">She deserves the whole universe 🌎</div>
+<div class="reason">Because she is compassionate and loves animals ✨</div>
+<div class="reason">The queen of comforting words ♡</div>
+<div class="reason">She knows me very well ☁️</div>
+<div class="reason">A walking Pinterest board 🌷</div>
+<div class="reason">Too iconic to explain 👑</div>
+<div class="reason">Every outfit is a masterpiece 🎬</div>
+<div class="reason">She makes people feel loved 💞</div>
+<div class="reason">Smart, funny, and beautiful 💋</div>
+<div class="reason">I love her company and spending time with her ✨</div>
+<div class="reason">She wants the best for every one ♡</div>
+
+</div>
+
+</section>
+
+<!-- SECRET MESSAGES -->
+
+<section>
+
+<h2 class="section-title">Secret Messages ♡</h2>
+
+<div class="secret-container">
+
+<div class="secret-card" onclick="showMessage(this)">
+♡ Click Me ♡
+<span class="hidden-message">
+You deserve every beautiful thing this world can offer 🎀
+</span>
+</div>
+
+<div class="secret-card" onclick="showMessage(this)">
+♡ Click Me ♡
+<span class="hidden-message">
+You are genuinely one of the best people I have ever known 🌷
+</span>
+</div>
+
+<div class="secret-card" onclick="showMessage(this)">
+♡ Click Me ♡
+<span class="hidden-message">
+If friendship had a face, it would look like you ✨
+</span>
+</div>
+
+<div class="secret-card" onclick="showMessage(this)">
+♡ Click Me ♡
+<span class="hidden-message">
+You make life feel softer and prettier ☁️
+</span>
+</div>
+
+</div>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="final">
+
+<h2>30 & Glowing ♡</h2>
+
+<p style="margin-top:25px; font-size:1.2rem; line-height:2; max-width:700px; margin-inline:auto;">
+
+“I wish for us to share endless beautiful moments ahead, i'll be right here for you anytime you need me .”
+
+</p>
+
+<a class="btn">I Love You Gigi ♡</a>
+
+</section>
+
+<footer>
+Made with love for Gigi 🎀
+</footer>
+
+<script>
+
+function showMessage(card){
+card.classList.toggle("active");
+}
+
+</script>
+
+</body>
+</html>
